@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4>Update Home</h4>
+                </div>
+
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Category -->
+                        <div class="mb-3">
+                            <label class="form-label">Category</label>
+                            <input type="text"
+                                   name="category"
+                                   class="form-control"
+                                   value="{{ home.category }}"
+                                   required>
+                        </div>
+
+                        <!-- Where -->
+                        <div class="mb-3">
+                            <label class="form-label">Location</label>
+                            <input type="text"
+                                   name="where"
+                                   class="form-control"
+                                   value="{{ home.where }}"
+                                   required>
+                        </div>
+
+                        <!-- Lift -->
+                        <div class="mb-3">
+                            <label class="form-label">Lift</label>
+                            <select name="lift" class="form-select">
+                                <option value="true" {% if home.lift %}selected{% endif %}>Yes</option>
+                                <option value="false" {% if not home.lift %}selected{% endif %}>No</option>
+                            </select>
+                        </div>
+
+                        <!-- Parking -->
+                        <div class="mb-3">
+                            <label class="form-label">Parking</label>
+                            <select name="parking" class="form-select">
+                                <option value="true" {% if home.parking %}selected{% endif %}>Yes</option>
+                                <option value="false" {% if not home.parking %}selected{% endif %}>No</option>
+                            </select>
+                        </div>
+
+                        <!-- Price -->
+                        <div class="mb-3">
+                            <label class="form-label">Price</label>
+                            <input type="number"
+                                   name="price"
+                                   class="form-control"
+                                   value="{{ home.price }}"
+                                   required>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea name="desc"
+                                      class="form-control"
+                                      rows="4"
+                                      required>{{ home.desc }}</textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'home' %}" class="btn btn-secondary">
+                                ⬅ Back
+                            </a>
+                            <button type="submit" class="btn btn-success">
+                                💾 Update
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
